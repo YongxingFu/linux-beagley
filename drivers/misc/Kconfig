@@ -628,6 +628,16 @@ config MSPM0_I2C
 	  This is used to provide firmware management capabilities for MSPM0 using
 	  BSL over I2C.
 
+config TI_DRV8834_STEPPER
+	tristate "TI DRV8834 STEP/DIR stepper controller"
+	depends on GPIOLIB && HIGH_RES_TIMERS
+	help
+	  Control a DRV8834 bipolar stepper motor driver using GPIOs.
+	  Exposes finite relative moves, stop and status through a misc device.
+
+	  Enable this for boards that wire DRV8834 control inputs to GPIOs
+	  and use the hardware indexer for one bipolar actuator.
+
 source "drivers/misc/c2port/Kconfig"
 source "drivers/misc/eeprom/Kconfig"
 source "drivers/misc/cb710/Kconfig"

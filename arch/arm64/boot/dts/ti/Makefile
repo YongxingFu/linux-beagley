@@ -620,3 +620,4 @@ dtb-$(CONFIG_ARCH_K3) += k3-am67a-beagley-ai-yxma023ehd.dtbo
 
 dtb-$(CONFIG_ARCH_K3) += k3-am67a-beagley-ai-ox08d10.dtbo
 dtb-$(CONFIG_ARCH_K3) += k3-am67a-beagley-ai-lp5817.dtbo
+dtb-$(CONFIG_ARCH_K3) += k3-am67a-beagley-ai-drv8834.dtbo

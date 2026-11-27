@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/misc/ti,drv8834-stepper.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Texas Instruments DRV8834 STEP/DIR stepper motor controller
+
+maintainers:
+  - BeagleBoard.org Linux Kernel Mailing List <beagleboard@googlegroups.com>
+
+description: |
+  Dual H-bridge driver configured in indexer mode to drive one bipolar
+  stepper motor. The host generates STEP and DIR and selects the step mode
+  and decay mode using GPIOs.
+
+properties:
+  compatible:
+    const: ti,drv8834-stepper
+
+  step-gpios:
+    maxItems: 1
+    description: STEP input, typically active high.
+
+  direction-gpios:
+    maxItems: 1
+    description: DIR input. Polarity determines the positive direction.
+
+  enable-gpios:
+    maxItems: 1
+    description: Active-low nENBL output-enable input.
+
+  sleep-gpios:
+    maxItems: 1
+    description: Active-low nSLEEP input, asserted during sleep.
+
+  config-gpios:
+    maxItems: 1
+    description: CONFIG mode input, driven high for indexer mode.
+
+  m0-gpios:
+    maxItems: 1
+    description: M0 microstep mode input.
+
+  m1-gpios:
+    maxItems: 1
+    description: M1 microstep mode input.
+
+  adecay-gpios:
+    maxItems: 1
+    description: ADECAY input, selecting the decay mode for both bridges.
+
+required:
+  - compatible
+  - step-gpios
+  - direction-gpios
+  - enable-gpios
+  - sleep-gpios
+  - config-gpios
+  - m0-gpios
+  - m1-gpios
+  - adecay-gpios
+
+additionalProperties: false
