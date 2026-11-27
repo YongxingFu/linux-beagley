@@ -417,6 +417,18 @@ config LEDS_LP3952
 	  To compile this driver as a module, choose M here: the
 	  module will be called leds-lp3952.
 
+config LEDS_LP5817
+	tristate "LED support for TI LP5817"
+	depends on LEDS_CLASS && I2C && OF
+	select REGMAP_I2C
+	help
+	  Enable support for the TI LP5817 three-channel I2C LED driver.
+	  Each connected output has independent PWM brightness control and
+	  a board-defined peak current limit.
+
+	  To compile this driver as a module, choose M here. The module
+	  will be called leds-lp5817.
+
 config LEDS_LP50XX
 	tristate "LED Support for TI LP5036/30/24/18/12/09 LED driver chip"
 	depends on LEDS_CLASS && REGMAP_I2C
